@@ -1601,7 +1601,7 @@ void AraEventCalibrator::CorrectBlockOffset(UsefulAtriStationEvent *theEvent, st
                             constMag[b][i] = blockWidth/dt;
                         else
                             constMag[b][i] = TMath::Sin(blockWidth*thisAngFreq/2.)/TMath::Sin(dt*thisAngFreq/2.); 
-                        constPhase[b][i] = -thisAngFreq*(blockWidth/2.+blockStartShift);
+                        constPhase[b][i] = -thisAngFreq*((blockWidth-dt)/2.+blockStartShift);
                     }
                 }
 
@@ -1622,6 +1622,7 @@ void AraEventCalibrator::CorrectBlockOffset(UsefulAtriStationEvent *theEvent, st
                         for(int i = 0; i < nAngFreq; ++i)
                             valM += constMag[b1][i] * constMag[b2][i] * TMath::Cos(constPhase[b1][i] - constPhase[b2][i]);
                         M(b1, b2) = valM;
+                        M(b2, b1) = valM; // symmetrize
                     }
                     
                     double valb = 0.;
