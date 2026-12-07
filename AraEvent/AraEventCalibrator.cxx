@@ -1601,7 +1601,7 @@ void AraEventCalibrator::CorrectBlockOffset(UsefulAtriStationEvent *theEvent, st
                             constMag[b][i] = blockWidth/dt;
                         else
                             constMag[b][i] = TMath::Sin(blockWidth*thisAngFreq/2.)/TMath::Sin(dt*thisAngFreq/2.); 
-                        constPhase[b][i] = -thisAngFreq*((blockWidth-dt)/2.+blockStartShift);
+                        constPhase[b][i] = -thisAngFreq*((blockWidth-dt)/2.+blockStartShift); // shift from center of block width to center of sampled points in block
                     }
                 }
 
